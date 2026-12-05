@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>1000 Günlük İngilizce Kelime Kartları</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --card-border: #334155;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 12px 16px;
+            border-radius: 14px;
+            border: 1px solid var(--card-border);
+        }
+
+        .badge {
+            background: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .progress-bar-wrap {
+            width: 100%;
+            height: 8px;
+            background: var(--card-bg);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--success);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 28px 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+            min-height: 360px;
+            justify-content: center;
+        }
+
+        .visual-box {
+            width: 110px;
+            height: 110px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            margin-bottom: 4px;
+        }
+
+        .word-en {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #fff;
+        }
+
+        .word-tr {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--warning);
+        }
+
+        .sentence-box {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 14px;
+            border-radius: 12px;
+            width: 100%;
+            border-left: 3px solid var(--primary);
+            text-align: left;
+        }
+
+        .sentence-en { font-size: 1rem; color: #e2e8f0; margin-bottom: 4px; font-weight: 500; }
+        .sentence-tr { font-size: 0.85rem; color: var(--text-muted); }
+
+        .audio-btn {
+            background: rgba(59, 130, 246, 0.15);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: #60a5fa;
+            padding: 10px 18px;
+            border-radius: 99px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s;
+        }
+        .audio-btn:active { background: rgba(59, 130, 246, 0.35); }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+            width: 100%;
+        }
+
+        button.btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.1s, opacity 0.2s;
+        }
+
+        button.btn:active { transform: scale(0.98); }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-secondary { background: var(--card-bg); color: var(--text-main); border: 1px solid var(--card-border); }
+        .btn-success { background: var(--success); color: white; }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .option-btn {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            padding: 14px 16px;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option-btn:hover:not(:disabled) { border-color: var(--primary); }
+        .option-btn.correct { background: rgba(16, 185, 129, 0.2); border-color: var(--success); color: #34d399; font-weight: 700; }
+        .option-btn.wrong { background: rgba(239, 68, 68, 0.2); border-color: var(--danger); color: #f87171; }
+
+        .feedback-banner {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid var(--danger);
+            text-align: left;
+            display: none;
+        }
+
+        .mastery-dots {
+            display: flex;
+            gap: 4px;
+            justify-content: center;
+            margin-top: 4px;
+        }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--card-border); }
+        .dot.active { background: var(--success); }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div>
+            <div style="font-size: 0.75rem; color: var(--text-muted);">AKTİF SEVİYE</div>
+            <div style="font-weight: 700; font-size: 1.05rem;" id="levelTitle">Paket 1 (1 - 10)</div>
+        </div>
+        <span class="badge" id="modeBadge">Öğrenme Modu</span>
+    </div>
+
+    <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progressBar"></div>
+    </div>
+
+    <!-- ÖĞRENME MODU EKRANI -->
+    <div id="studyView">
+        <div class="card">
+            <div style="width: 100%; display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-muted);">
+                <span id="cardCounter">Kart 1 / 10</span>
+                <span id="masteryLabel">Bilme Sayısı: 0/3</span>
+            </div>
+
+            <div class="visual-box" id="studyIcon">📅</div>
+            
+            <div>
+                <div class="word-en" id="studyEn">Schedule</div>
+                <div class="word-tr" id="studyTr">Program / Takvim</div>
+            </div>
+
+            <button class="audio-btn" onclick="speakCurrent()">🔊 Telaffuzu Dinle</button>
+
+            <div class="sentence-box">
+                <div class="sentence-en" id="studySentEn">Let me check my schedule for tomorrow.</div>
+                <div class="sentence-tr" id="studySentTr">Yarın için programımı kontrol edeyim.</div>
+            </div>
+        </div>
+
+        <div class="controls" style="margin-top: 16px;">
+            <button class="btn btn-secondary" onclick="prevCard()">← Önceki</button>
+            <button class="btn btn-primary" id="nextBtn" onclick="nextCard()">Sonraki →</button>
+        </div>
+        <button class="btn btn-success" style="width: 100%; margin-top: 10px;" onclick="startTest()">🎯 Bu Paketin Testine Başla</button>
+    </div>
+
+    <!-- TEST MODU EKRANI -->
+    <div id="testView" class="hidden">
+        <div class="card">
+            <div style="width: 100%; display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-muted);">
+                <span id="testCounter">Soru 1 / 10</span>
+                <div class="mastery-dots" id="testMasteryDots">
+                    <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+                </div>
+            </div>
+
+            <div class="visual-box" id="testIcon">❓</div>
+            <div class="word-en" id="testEn">Word</div>
+            <button class="audio-btn" onclick="speakTestWord()">🔊 Dinle</button>
+
+            <div class="options-grid" id="optionsContainer"></div>
+
+            <div class="feedback-banner" id="wrongFeedback">
+                <div style="color: #f87171; font-weight: 700; margin-bottom: 4px;">❌ Yanlış Cevap!</div>
+                <div style="font-size: 0.95rem; margin-bottom: 6px;">Doğru Karşılığı: <strong id="correctAnswerText" style="color: #34d399;"></strong></div>
+                <div style="font-size: 0.85rem; color: #cbd5e1;" id="feedbackSentence"></div>
+                <button class="btn btn-primary" style="width: 100%; margin-top: 12px; padding: 10px;" onclick="nextTestQuestion()">Anladım, Devam Et →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TEST SONUÇ EKRANI -->
+    <div id="resultView" class="hidden">
+        <div class="card">
+            <div class="visual-box" id="resultIcon">🏆</div>
+            <h2 id="resultTitle">Test Tamamlandı!</h2>
+            <p id="resultDesc" style="color: var(--text-muted); line-height: 1.5; font-size: 0.95rem;"></p>
+            <button class="btn btn-primary" style="width: 100%;" id="resultActionBtn" onclick="handleResultAction()">Devam Et</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const PACK_SIZE = 10;
+    
+    const WORDS_DATA = [
+        { id: 1, en: "Schedule", tr: "Program / Takvim", icon: "📅", sentEn: "Let me check my schedule for tomorrow.", sentTr: "Yarın için programımı kontrol edeyim." },
+        { id: 2, en: "Receipt", tr: "Fiş / Makbuz", icon: "🧾", sentEn: "Keep your receipt in case you want to return it.", sentTr: "İade etmek istemen ihtimaline karşı fişini sakla." },
+        { id: 3, en: "Crowded", tr: "Kalabalık", icon: "👥", sentEn: "The bus was very crowded this morning.", sentTr: "Bu sabah otobüs çok kalabalıktı." },
+        { id: 4, en: "Borrow", tr: "Ödünç Almak", icon: "🤝", sentEn: "Can I borrow your pen for a second?", sentTr: "Kalemini bir saniyeliğine ödünç alabilir miyim?" },
+        { id: 5, en: "Decision", tr: "Karar", icon: "⚖️", sentEn: "It was a difficult decision to make.", sentTr: "Vermesi zor bir karardı." },
+        { id: 6, en: "Luggage", tr: "Bagaj / Bavul", icon: "🧳", sentEn: "Please do not leave your luggage unattended.", sentTr: "Lütfen bagajınızı gözetimsiz bırakmayın." },
+        { id: 7, en: "Available", tr: "Müsait / Mevcut", icon: "✅", sentEn: "Are you available for a quick call?", sentTr: "Kısa bir telefon görüşmesi için müsait misin?" },
+        { id: 8, en: "Appointment", tr: "Randevu", icon: "🩺", sentEn: "I have a dentist appointment at 3 PM.", sentTr: "Saat 15:00'te dişçi randevum var." },
+        { id: 9, en: "Purchase", tr: "Satın Almak", icon: "🛒", sentEn: "You can purchase tickets online.", sentTr: "Biletleri internetten satın alabilirsiniz." },
+        { id: 10, en: "Weather", tr: "Hava Durumu", icon: "⛅", sentEn: "The weather is going to be sunny today.", sentTr: "Bugün hava güneşli olacak." },
+
+        { id: 11, en: "Neighbor", tr: "Komşu", icon: "🏘️", sentEn: "Our new neighbor is very friendly.", sentTr: "Yeni komşumuz çok cana yakın." },
+        { id: 12, en: "Discount", tr: "İndirim", icon: "🏷️", sentEn: "There is a twenty percent discount on shoes.", sentTr: "Ayakkabılarda yüzde yirmi indirim var." },
+        { id: 13, en: "Improve", tr: "Geliştirmek", icon: "📈", sentEn: "Reading daily will improve your English.", sentTr: "Her gün okumak İngilizceni geliştirecektir." },
+        { id: 14, en: "Postpone", tr: "Ertelemek", icon: "⏳", sentEn: "We had to postpone the meeting.", sentTr: "Toplantıyı ertelemek zorunda kaldık." },
+        { id: 15, en: "Delivery", tr: "Teslimat", icon: "🚚", sentEn: "Your package is out for delivery.", sentTr: "Paketiniz teslimat için yola çıktı." }
+    ];
+
+    let state = JSON.parse(localStorage.getItem('vocabApp_state')) || {
+        currentPack: 0,
+        correctCounts: {}
+    };
+
+    let currentStudyIndex = 0;
+    let testQueue = [];
+    let currentTestIndex = 0;
+    let testMistakes = 0;
+    let isTestPassingRun = false;
+
+    // SES MOTORU (Safari, macOS ve iOS uyumlu geliştirilmiş sürüm)
+    let availableVoices = [];
+    function loadVoices() {
+        if ('speechSynthesis' in window) {
+            availableVoices = window.speechSynthesis.getVoices();
+        }
+    }
+    loadVoices();
+    if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function speakText(text) {
+        if (!('speechSynthesis' in window)) {
+            alert("Tarayıcınız sesli okumayı desteklemiyor.");
+            return;
+        }
+
+        // Safari/Chrome'da cancel() sonrası anında speak() çağrıldığında sesin kesilmesini önler
+        window.speechSynthesis.cancel();
+
+        setTimeout(() => {
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.88;
+            utterance.volume = 1.0;
+
+            if (availableVoices.length === 0) {
+                availableVoices = window.speechSynthesis.getVoices();
+            }
+
+            // En kaliteli İngilizce sesi seç (Samantha, Alex, Google US English vb.)
+            const enVoice = availableVoices.find(v => v.lang === 'en-US' && (v.name.includes('Samantha') || v.name.includes('Google')))
+                         || availableVoices.find(v => v.lang.startsWith('en-US'))
+                         || availableVoices.find(v => v.lang.startsWith('en'));
+            
+            if (enVoice) {
+                utterance.voice = enVoice;
+            }
+
+            // Bazı tarayıcılarda pause durumunda kalma hatasını önler
+            window.speechSynthesis.resume();
+            window.speechSynthesis.speak(utterance);
+        }, 60);
+    }
+
+    function speakCurrent() {
+        const words = getPackWords(state.currentPack);
+        const w = words[currentStudyIndex];
+        speakText(`${w.en}. ${w.sentEn}`);
+    }
+
+    function speakTestWord() {
+        const w = testQueue[currentTestIndex];
+        speakText(w.en);
+    }
+
+    function saveState() {
+        localStorage.setItem('vocabApp_state', JSON.stringify(state));
+    }
+
+    function getPackWords(packIndex) {
+        const start = packIndex * PACK_SIZE;
+        return WORDS_DATA.slice(start, start + PACK_SIZE);
+    }
+
+    function renderStudy() {
+        const words = getPackWords(state.currentPack);
+        if (!words.length) {
+            alert("Tebrikler! Tüm mevcut paketleri tamamladınız.");
+            return;
+        }
+
+        const word = words[currentStudyIndex];
+        const count = state.correctCounts[word.id] || 0;
+
+        document.getElementById('levelTitle').innerText = `Paket ${state.currentPack + 1} (${state.currentPack * PACK_SIZE + 1} - ${state.currentPack * PACK_SIZE + words.length})`;
+        document.getElementById('modeBadge').innerText = "Öğrenme Modu";
+        document.getElementById('cardCounter').innerText = `Kart ${currentStudyIndex + 1} / ${words.length}`;
+        document.getElementById('masteryLabel').innerText = `Test Başarısı: ${Math.min(count, 3)}/3`;
+        
+        document.getElementById('studyIcon').innerText = word.icon;
+        document.getElementById('studyEn').innerText = word.en;
+        document.getElementById('studyTr').innerText = word.tr;
+        document.getElementById('studySentEn').innerText = word.sentEn;
+        document.getElementById('studySentTr').innerText = word.sentTr;
+
+        document.getElementById('progressBar').style.width = `${((currentStudyIndex + 1) / words.length) * 100}%`;
+        
+        switchView('studyView');
+    }
+
+    function nextCard() {
+        const words = getPackWords(state.currentPack);
+        if (currentStudyIndex < words.length - 1) {
+            currentStudyIndex++;
+            renderStudy();
+        } else {
+            startTest();
+        }
+    }
+
+    function prevCard() {
+        if (currentStudyIndex > 0) {
+            currentStudyIndex--;
+            renderStudy();
+        }
+    }
+
+    function startTest() {
+        const packWords = getPackWords(state.currentPack);
+        testQueue = packWords.filter(w => (state.correctCounts[w.id] || 0) < 3);
+
+        if (testQueue.length === 0) {
+            unlockNextPack();
+            return;
+        }
+
+        testQueue.sort(() => Math.random() - 0.5);
+        currentTestIndex = 0;
+        testMistakes = 0;
+
+        document.getElementById('modeBadge').innerText = "Seviye Testi";
+        switchView('testView');
+        renderTestQuestion();
+    }
+
+    function renderTestQuestion() {
+        const word = testQueue[currentTestIndex];
+        const count = state.correctCounts[word.id] || 0;
+
+        document.getElementById('testCounter').innerText = `Kalan Soru: ${currentTestIndex + 1} / ${testQueue.length}`;
+        document.getElementById('testIcon').innerText = word.icon;
+        document.getElementById('testEn').innerText = word.en;
+        document.getElementById('wrongFeedback').style.display = 'none';
+        document.getElementById('progressBar').style.width = `${((currentTestIndex) / testQueue.length) * 100}%`;
+
+        const dots = document.getElementById('testMasteryDots').children;
+        for (let i = 0; i < 3; i++) {
+            dots[i].className = i < count ? 'dot active' : 'dot';
+        }
+
+        let choices = [word.tr];
+        let otherWords = WORDS_DATA.filter(w => w.id !== word.id).sort(() => Math.random() - 0.5);
+        for (let i = 0; i < 3 && i < otherWords.length; i++) {
+            choices.push(otherWords[i].tr);
+        }
+        choices.sort(() => Math.random() - 0.5);
+
+        const container = document.getElementById('optionsContainer');
+        container.innerHTML = '';
+
+        choices.forEach(choice => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerText = choice;
+            btn.onclick = () => handleAnswer(btn, choice, word);
+            container.appendChild(btn);
+        });
+
+        speakTestWord();
+    }
+
+    function handleAnswer(selectedBtn, selectedText, word) {
+        const allBtns = document.querySelectorAll('.option-btn');
+        allBtns.forEach(b => b.disabled = true);
+
+        if (selectedText === word.tr) {
+            selectedBtn.classList.add('correct');
+            state.correctCounts[word.id] = (state.correctCounts[word.id] || 0) + 1;
+            saveState();
+
+            setTimeout(() => {
+                nextTestQuestion();
+            }, 700);
+        } else {
+            testMistakes++;
+            selectedBtn.classList.add('wrong');
+            
+            allBtns.forEach(b => {
+                if (b.innerText === word.tr) b.classList.add('correct');
+            });
+
+            document.getElementById('correctAnswerText').innerText = word.tr;
+            document.getElementById('feedbackSentence').innerText = `"${word.sentEn}" (${word.sentTr})`;
+            document.getElementById('wrongFeedback').style.display = 'block';
+        }
+    }
+
+    function nextTestQuestion() {
+        if (currentTestIndex < testQueue.length - 1) {
+            currentTestIndex++;
+            renderTestQuestion();
+        } else {
+            finishTest();
+        }
+    }
+
+    function finishTest() {
+        document.getElementById('progressBar').style.width = '100%';
+        switchView('resultView');
+
+        const packWords = getPackWords(state.currentPack);
+        const remainingWords = packWords.filter(w => (state.correctCounts[w.id] || 0) < 3);
+
+        if (testMistakes > 0) {
+            isTestPassingRun = false;
+            document.getElementById('resultIcon').innerText = "🔄";
+            document.getElementById('resultTitle').innerText = "Sonraki Paket Kilitli";
+            document.getElementById('resultDesc').innerText = 
+                `Bu testte ${testMistakes} hata yaptınız. Yeni pakete geçebilmek için tek seferde tüm soruları hatasız bilmelisiniz. Şimdi tekrar testine geçerek yalnızca 3 kez bilmediğiniz (${remainingWords.length} adet) kelimelerle sınanacaksınız.`;
+            document.getElementById('resultActionBtn').innerText = "Tekrar Testini Başlat";
+        } else if (remainingWords.length > 0) {
+            isTestPassingRun = false;
+            document.getElementById('resultIcon').innerText = "⭐";
+            document.getElementById('resultTitle').innerText = "Hatasız Tur!";
+            document.getElementById('resultDesc').innerText = 
+                `Bu turdaki tüm soruları doğru bildiniz! Kelimelerin kalıcı hafızaya geçmesi (3 doğru kuralı) için kalan ${remainingWords.length} kelimeyle bir tekrar turu daha yapalım.`;
+            document.getElementById('resultActionBtn').innerText = "Kalan Kelimeleri Test Et";
+        } else {
+            unlockNextPack();
+        }
+    }
+
+    function unlockNextPack() {
+        isTestPassingRun = true;
+        document.getElementById('resultIcon').innerText = "🎉";
+        document.getElementById('resultTitle').innerText = `Paket ${state.currentPack + 1} Tamamlandı!`;
+        document.getElementById('resultDesc').innerText = 
+            "Tüm kelimeleri hatasız bildiniz ve 3 tekrar kuralını tamamladınız. Bir sonraki kelime paketinin kilidi açıldı!";
+        document.getElementById('resultActionBtn').innerText = "Sonraki Pakete Geç →";
+    }
+
+    function handleResultAction() {
+        if (isTestPassingRun) {
+            state.currentPack++;
+            saveState();
+            currentStudyIndex = 0;
+            renderStudy();
+        } else {
+            startTest();
+        }
+    }
+
+    function switchView(viewId) {
+        ['studyView', 'testView', 'resultView'].forEach(id => {
+            document.getElementById(id).classList.add('hidden');
+        });
+        document.getElementById(viewId).classList.remove('hidden');
+    }
+
+    renderStudy();
+</script>
+</body>
+</html>
