@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kelime-karti-v2';
+const CACHE_NAME = 'kelime-karti-v3';
 const ASSETS = [
     './',
     './index.html',
